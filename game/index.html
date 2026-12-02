@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral Tide Garden</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title">🌊 Coral Tide Garden</div>
+  <div class="stats">
+    <span id="day-label">Day 1 / 28</span>
+    <span id="season-label">Springtide</span>
+    <span id="tide-label">Low Tide</span>
+    <span id="coins-label">24 coins</span>
+  </div>
+  <div id="goal-label" class="goal">Goal: 150 coins by Day 28</div>
+</header>
+
+<main class="layout">
+  <section class="garden-wrap">
+    <canvas id="garden" width="640" height="560"></canvas>
+    <div class="garden-foot">
+      <span id="message">Welcome to Coral Tide Garden.</span>
+      <span id="overnight"></span>
+    </div>
+    <button id="end-day" class="end-day">End Day ⏎</button>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Tools — pick one, it stays in hand</h2>
+      <div class="tools">
+        <button data-tool="can" class="tool"><span class="tool-icon">🚿</span>Watering Can <span class="tool-key">1</span><span class="in-hand-tag"></span></button>
+        <button data-tool="trowel" class="tool"><span class="tool-icon">🌱</span>Trowel <span class="tool-key">2</span><span class="in-hand-tag"></span></button>
+        <button data-tool="compost" class="tool"><span class="tool-icon">🍂</span>Compost <span class="tool-key">3</span><span class="in-hand-tag"></span></button>
+        <button data-tool="basket" class="tool"><span class="tool-icon">🧺</span>Harvest Basket <span class="tool-key">4</span><span class="in-hand-tag"></span></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Seed Inventory <span class="hint">Q / W / E / R</span></h2>
+      <div id="seed-list"></div>
+      <button id="buy-seeds" class="buy">Buy 3 seeds</button>
+    </section>
+
+    <section class="panel">
+      <h2>Harvest Inventory</h2>
+      <div id="harvest-list"></div>
+      <div id="harvest-total" class="harvest-total"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Season Calendar — the tide chart</h2>
+      <div class="season-line"><span id="season-name">Springtide</span><span id="season-boost"></span></div>
+      <div id="calendar" class="calendar"></div>
+      <p class="cal-note">Spring Tide (Day 7) lifts every crop. Plant fast kale now, or save beds for the melon when the tide and season line up?</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="keys">
+  1–4 tools · Q/W/E/R seeds · Enter ends the day · Water carries to tomorrow · Compost stays in the soil
+</footer>
+
+<script src="src/tide.js"></script>
+<script src="src/state.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/draw.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/boot.js"></script>
+</body>
+</html>

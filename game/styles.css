@@ -1,0 +1,170 @@
+/* Coral Tide Garden — sand, sea and coral dawn. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fdf3dd;
+  color: #2e2a22;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  background: #1f7d92;
+  color: #fff;
+}
+.title { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
+.stats { display: flex; gap: 10px; font-weight: 700; }
+.stats span {
+  background: rgba(255,255,255,0.16);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.goal { margin-left: auto; font-size: 14px; font-weight: 600; color: #ffe9a8; }
+
+.layout {
+  display: flex;
+  gap: 16px;
+  padding: 14px 18px;
+  align-items: flex-start;
+}
+.garden-wrap { flex: 0 0 640px; }
+#garden {
+  display: block;
+  width: 640px;
+  height: 560px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(31,125,146,0.25);
+  cursor: crosshair;
+}
+.garden-foot {
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#overnight { display: block; color: #1f7d92; font-weight: 600; }
+.end-day {
+  margin-top: 6px;
+  padding: 12px 26px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  background: #e0653a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.end-day:hover { background: #c9552f; }
+
+.side { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel {
+  background: #fff;
+  border: 1px solid #ead9b8;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.panel h2 { margin: 0 0 10px; font-size: 15px; color: #1f7d92; }
+.hint { float: right; color: #8a7a5e; font-size: 12px; font-weight: 600; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #f6ecd4;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+.tool:hover { border-color: #e0653a; }
+.tool.in-hand { border-color: #1f7d92; background: #d9f0f2; }
+.tool-icon { font-size: 18px; }
+.tool-key {
+  margin-left: auto;
+  background: #fff;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: #7a5a2e;
+}
+.in-hand-tag { font-size: 10px; color: #1f7d92; font-weight: 800; }
+
+.seed-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  background: #fbf6ea;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.seed-row.picked { border-color: #e0653a; background: #ffe9d9; }
+.seed-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 14px; }
+.seed-name { font-weight: 700; }
+.seed-count { font-weight: 800; color: #1f7d92; }
+.seed-meta { margin-left: auto; color: #8a7a5e; font-size: 12px; }
+.buy {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #ffd640;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.buy:hover { background: #f5c81e; }
+
+.harvest-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 2px;
+  font-size: 14px;
+  border-bottom: 1px dashed #ead9b8;
+}
+.harvest-empty { font-size: 13px; color: #8a7a5e; }
+.harvest-total { margin-top: 8px; font-size: 13px; font-weight: 700; color: #1f7d92; }
+
+.season-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#season-name { font-weight: 800; color: #e0653a; }
+#season-boost { color: #7a5a2e; font-weight: 600; }
+.calendar { display: flex; gap: 6px; }
+.tide-cell {
+  flex: 1;
+  text-align: center;
+  background: #eef7f8;
+  border-radius: 8px;
+  padding: 6px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.tide-cell.today { background: #ffd640; outline: 2px solid #e0653a; }
+.tide-day { font-size: 12px; font-weight: 800; }
+.tide-bar { width: 70%; background: #1f7d92; border-radius: 4px 4px 0 0; }
+.tide-label { font-size: 11px; font-weight: 700; color: #1f7d92; }
+.cal-note { font-size: 13px; line-height: 1.45; color: #6b5d45; margin: 10px 0 0; }
+
+.keys {
+  padding: 8px 18px 14px;
+  font-size: 13px;
+  color: #8a7a5e;
+}
